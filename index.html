@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MushroomKit — Grow Mushrooms at Home, Bag by Bag</title>
+<meta name="description" content="Plan a home mushroom grow: spawn and straw quantities, water, bags, expected yield, cost per kilo, harvest dates and a batch journal — free, no signup.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--paper2:#f1e2cb;--ink:#2b1a10;--muted:#7a5c44;--terra:#b5502a;--rust:#8f3a1d;--amber:#d98a2b;--gold:#c99a3c;--cream:#f7ead2;--bronze:#8a6238;--card:#fffaf0;--line:#e3cfae;--shadow:0 18px 45px rgba(90,50,20,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.08}
+button{font:inherit;cursor:pointer}input,select{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--terra)}
+.helper{color:var(--muted);font-size:14px}
+#intro{position:fixed;inset:0;z-index:99;background:#1d1008;color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;transition:opacity .6s,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+.cap{width:120px;height:74px;position:relative;animation:grow 1.6s cubic-bezier(.2,1.4,.4,1) both}
+.cap::before{content:"";position:absolute;inset:0 0 26px;background:radial-gradient(ellipse at 50% 0,#e8a33d,#b5502a 70%);border-radius:120px 120px 18px 18px}
+.cap::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:34px;height:34px;background:var(--cream);border-radius:8px 8px 14px 14px}
+@keyframes grow{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
+#intro h1{font-size:clamp(42px,9vw,80px);font-weight:900}
+#intro h1 span{display:inline-block;animation:rise .8s both}
+@keyframes rise{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+#intro p{color:#e8cfa5;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.bar{width:min(320px,70vw);height:5px;background:rgba(247,234,210,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));animation:fill 3.4s linear forwards}
+@keyframes fill{to{width:100%}}
+.skip{font-size:12px;color:#c9a878}
+header{position:sticky;top:0;z-index:50;background:rgba(250,243,231,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:900;font-size:23px;color:var(--ink);text-decoration:none}
+.logo .mini{width:26px;height:20px;position:relative}
+.logo .mini::before{content:"";position:absolute;inset:0 0 7px;background:var(--terra);border-radius:26px 26px 5px 5px}
+.logo .mini::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:9px;height:9px;background:var(--bronze);border-radius:3px}
+.nav nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+.nav nav a:hover{color:var(--terra)}
+.hero{position:relative;border-radius:0 0 34px 34px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;color:var(--cream)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 20s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1)}to{transform:scale(1.12) translateY(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,16,8,.05) 30%,rgba(29,16,8,.86))}
+.hero-in{position:relative;z-index:2;padding:56px 0 38px;width:100%}
+.hero h1{font-size:clamp(44px,7vw,82px);font-weight:900;max-width:760px;margin:10px 0 14px}
+.hero h1 em{color:#f0b35e;font-style:italic}
+.hero .lead{font-size:18px;max-width:600px;color:#f3e3c8}
+.hero .eyebrow{color:#f0b35e}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{background:rgba(255,250,240,.94);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.stat b{font-family:Fraunces,serif;font-size:25px;display:block;color:var(--rust)}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.btn{background:var(--terra);color:#fff;border:none;border-radius:99px;padding:12px 22px;font-weight:700;box-shadow:0 10px 24px rgba(181,80,42,.35);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--rust)}
+.btn.ghost{background:transparent;color:var(--terra);border:2px solid var(--terra);box-shadow:none}
+.btn.small{padding:8px 16px;font-size:14px}
+section{padding:46px 0}
+.sec-head{max-width:740px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin:8px 0 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(90,50,20,.08)}
+.panel h3{font-size:21px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:700;color:#6b4a30;transition:all .15s}
+.chip:hover{border-color:var(--amber)}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+/* stage ribbon */
+.ribbon{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:8px}
+.stage{position:relative;padding:20px 16px 16px;background:var(--card);border:1px solid var(--line)}
+.stage:first-child{border-radius:18px 0 0 18px}.stage:last-child{border-radius:0 18px 18px 0}
+.stage .dot{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,var(--amber),var(--terra));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 6px 16px rgba(181,80,42,.35)}
+.stage b{font-family:Fraunces,serif;font-size:17px;display:block}
+.stage span{font-size:13px;color:var(--muted)}
+.stage .when{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+/* planner */
+.plan{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.slider-row{margin:16px 0}
+.slider-row label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#6b4a30;margin-bottom:6px}
+.slider-row output{color:var(--terra);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--terra)}
+.price-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.price-row label{font-size:12.5px;font-weight:700;color:#6b4a30;display:flex;flex-direction:column;gap:5px}
+.price-row input,.field input,.field select{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;width:128px}
+.recipe{background:#fffdf6;border:1.5px dashed var(--bronze);border-radius:8px;padding:22px;box-shadow:0 12px 28px rgba(90,50,20,.12)}
+.recipe h3{text-align:center;letter-spacing:.16em;text-transform:uppercase;font-size:14px}
+.recipe .sub{text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.trow b{color:var(--rust);white-space:nowrap}
+.trow.total{border-bottom:none;border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-size:16px}
+.trow.total b{font-family:Fraunces,serif;font-size:23px}
+.verdict{margin-top:14px;background:var(--paper2);border-radius:14px;padding:13px 16px;font-size:14px}
+.flush{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.flush div{border-radius:14px;padding:12px;color:#fff;text-align:center}
+.flush b{font-family:Fraunces,serif;font-size:20px;display:block}
+.flush span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.92}
+.timeline{margin-top:18px}
+.tl-row{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.tl-row .pin{flex:none;width:13px;height:13px;border-radius:50%;background:var(--amber);margin-top:5px;box-shadow:0 0 0 4px var(--paper2)}
+.tl-row b{display:block}
+.tl-row span{font-size:13.5px;color:var(--muted)}
+.tl-row .date{margin-left:auto;font-weight:800;color:var(--rust);white-space:nowrap;font-size:14px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:#6b4a30}
+.field input,.field select{width:100%}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+/* journal */
+.journal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:18px}
+.entry{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:16px;padding:18px;box-shadow:0 8px 22px rgba(90,50,20,.07)}
+.entry h4{font-family:Fraunces,serif;font-size:19px}
+.entry .meta{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.pill{display:inline-block;background:var(--paper2);color:var(--rust);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:4px 11px}
+.progress{height:10px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px;transition:width .4s}
+.entry .row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.entry input{width:110px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-weight:700}
+.linkbtn{background:none;border:none;color:var(--terra);font-weight:700;font-size:13.5px;text-decoration:underline}
+/* conditions */
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.bigverdict{font-family:Fraunces,serif;font-size:clamp(26px,3.6vw,38px);font-weight:900;color:var(--rust)}
+.flatimg{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10}
+.flatimg img{width:100%;height:100%;object-fit:cover;animation:ken 20s ease-in-out infinite alternate}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--terra);margin-top:2px;flex:none}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);font-size:14px;margin-top:7px}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.guide h4{font-family:Fraunces,serif;font-size:18px;margin-bottom:7px}
+.guide p{font-size:14px;color:var(--muted)}
+.quiz-opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;margin:9px 0;font-weight:600;transition:all .15s}
+.quiz-opt:hover{border-color:var(--amber)}
+.quiz-opt.right{background:#eef3e2;border-color:#7d9b4e}
+.quiz-opt.wrong{background:#fbe9df;border-color:var(--terra)}
+.coach{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--cream);border-radius:18px;padding:18px 20px;max-width:min(480px,92vw);box-shadow:var(--shadow)}
+.coach b{font-family:Fraunces,serif;font-size:18px}
+.coach p{font-size:14px;color:#e8cfa5;margin:6px 0 12px}
+.coach .row{display:flex;gap:10px;align-items:center}
+.coach .dots{margin-left:auto;font-size:12px;color:#c9a878}
+footer{background:#1d1008;color:#e8cfa5;padding:38px 0;margin-top:30px}
+footer b{font-family:Fraunces,serif;color:var(--cream);font-size:20px}
+footer p{font-size:13.5px;max-width:760px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--cream);padding:12px 22px;border-radius:99px;font-weight:700;z-index:80;transition:transform .35s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.plan,.two,.cond{grid-template-columns:1fr}.ribbon{grid-template-columns:1fr}.stage{border-radius:0}.stage:first-child{border-radius:18px 18px 0 0}.stage:last-child{border-radius:0 0 18px 18px}.guides{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr 1fr}.nav nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="cap"></div>
+  <h1 id="introTitle">MushroomKit</h1>
+  <p>Grow mushrooms at home, bag by bag</p>
+  <div class="bar"><i></i></div>
+  <div class="skip">Tap anywhere to skip</div>
+</div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="mini"></span>MushroomKit</a>
+  <nav>
+    <a href="#plan">Plan a grow</a><a href="#journal">Batch journal</a>
+    <a href="#conditions">Conditions</a><a href="#care">Care</a><a href="#guides">Guides</a>
+  </nav>
+</div></header>
+
+<div class="hero">
+  <img src="mushroomkit-hero.webp" alt="Grey oyster mushrooms fruiting from a straw grow bag on a balcony table at golden hour" onerror="this.style.display='none'">
+  <div class="wrap hero-in">
+    <div class="eyebrow">Home mushroom growing, planned honestly</div>
+    <h1>Straw, spawn, patience — <em>then a harvest.</em></h1>
+    <p class="lead">Work out exactly how much straw, spawn and water a batch needs, when it should fruit, and what each kilo really costs you. No signup — everything stays on your phone.</p>
+    <div class="stats">
+      <div class="stat"><b id="stYield">4.0 kg</b><span>Expected harvest</span></div>
+      <div class="stat"><b id="stBags">5 bags</b><span>To pack</span></div>
+      <div class="stat"><b id="stCostKg">₹59</b><span>Cost per kilo</span></div>
+      <div class="stat"><b id="stHarvest">Day 22</b><span>First harvest</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="journey"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">The grow, in five acts</div>
+  <h2>From dry straw to dinner</h2>
+  <p class="helper">Every bag follows the same story. The dates below update with the mushroom you pick in the planner.</p></div>
+  <div class="ribbon" id="ribbon"></div>
+</div></section>
+
+<section id="plan" style="padding-top:6px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Plan a grow</div>
+  <h2>The recipe card</h2>
+  <p class="helper">Pick a mushroom, say how much dry straw (or sawdust) you have, and MushroomKit works out spawn, water, bags, yield and cost. Yields are planning estimates, not promises — clean spawn and clean hands decide the rest.</p></div>
+  <div class="plan">
+    <div class="panel">
+      <h3>1 · Choose your mushroom</h3>
+      <div class="chips" id="speciesChips"></div>
+      <p class="helper" id="speciesNote"></p>
+      <div class="slider-row"><label>Dry substrate <output id="oDry"></output></label>
+        <input type="range" id="inDry" min="1" max="25" step="0.5" value="5" aria-label="Dry substrate in kilos"></div>
+      <div class="slider-row"><label>Spawn rate (of dry weight) <output id="oSpawn"></output></label>
+        <input type="range" id="inSpawn" min="5" max="15" step="1" value="10" aria-label="Spawn rate percent"></div>
+      <div class="slider-row"><label>Wet weight per bag <output id="oBag"></output></label>
+        <input type="range" id="inBag" min="2" max="6" step="1" value="3" aria-label="Wet kilos per bag"></div>
+      <h3 style="margin-top:18px">2 · Your local prices</h3>
+      <div class="price-row">
+        <label>Spawn ₹/kg<input type="number" id="pSpawn" value="120" min="0"></label>
+        <label>Straw ₹/kg dry<input type="number" id="pStraw" value="20" min="0"></label>
+        <label>Bag ₹ each<input type="number" id="pBag" value="15" min="0"></label>
+        <label>Market ₹/kg<input type="number" id="pMarket" value="200" min="0"></label>
+      </div>
+      <p class="helper" style="margin-top:12px">Spawn is the white, thread-like starter culture you buy from a mushroom lab. More spawn colonises faster and fights contamination better — 10% is a comfortable home rate.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="btnCopy">Copy this plan</button>
+        <button class="btn ghost" id="btnAddBatch">Start this batch</button>
+      </div>
+    </div>
+    <div>
+      <div class="recipe">
+        <h3 id="recipeTitle">Grey Oyster — batch recipe</h3>
+        <div class="sub">Substrate at about 65% moisture · squeeze test: a few drops, never a stream</div>
+        <div id="recipeRows"></div>
+        <div class="flush" id="flushRow"></div>
+        <div class="verdict" id="planVerdict"></div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h3>When things happen</h3>
+        <label class="field" style="max-width:220px">Inoculation day (the day you mix spawn in)
+          <input type="date" id="inDate"></label>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="journal" style="padding-top:6px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Batch journal</div>
+  <h2>Your bags, remembered</h2>
+  <p class="helper">Log each batch once. MushroomKit works out which stage it is in today, and you add harvest weights as you pick. Two sample batches are included so you can see how it reads.</p></div>
+  <div class="panel">
+    <div class="form-grid">
+      <label class="field">Mushroom<select id="bSpecies"></select></label>
+      <label class="field">Inoculated on<input type="date" id="bDate"></label>
+      <label class="field">Bags<input type="number" id="bBags" value="5" min="1" max="200"></label>
+      <button class="btn" id="btnLog">Log batch</button>
+    </div>
+    <p class="helper" id="journalSummary" style="margin-top:14px"></p>
+    <div class="journal" id="batchList"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <button class="btn ghost small" id="btnSamples">Remove samples</button>
+      <button class="btn ghost small" id="btnErase">Erase everything</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="conditions" style="padding-top:6px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Conditions checker</div>
+  <h2>Is your corner kind enough?</h2>
+  <p class="helper">Slide to the temperature and humidity where your bags will sit. The verdict follows the mushroom selected in the planner.</p></div>
+  <div class="cond">
+    <div class="panel">
+      <div class="slider-row"><label>Temperature <output id="oTemp"></output></label>
+        <input type="range" id="inTemp" min="10" max="40" step="1" value="24" aria-label="Temperature in Celsius"></div>
+      <div class="slider-row"><label>Humidity <output id="oHum"></output></label>
+        <input type="range" id="inHum" min="40" max="100" step="1" value="85" aria-label="Humidity percent"></div>
+      <div class="bigverdict" id="condVerdict"></div>
+      <p class="helper" id="condNote" style="margin-top:8px"></p>
+    </div>
+    <figure class="flatimg"><img src="mushroomkit-flatlay.webp" alt="Freshly harvested milky and pink oyster mushrooms in a woven basket beside a kitchen scale" onerror="this.style.display='none'"></figure>
+  </div>
+</div></section>
+
+<section id="care" style="padding-top:6px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Care &amp; rescue</div>
+  <h2>The routine, and the wobbles</h2></div>
+  <div class="two">
+    <div class="panel">
+      <h3>Grow-day checklist</h3>
+      <div class="progress"><i id="checkBar"></i></div>
+      <p class="helper" id="checkNote"></p>
+      <div id="checkList"></div>
+    </div>
+    <div class="panel">
+      <h3>Something looks off?</h3>
+      <div id="troubleList"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="guides" style="padding-top:6px"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Plain-language guides</div>
+  <h2>Good to know before you start</h2></div>
+  <div class="guides" id="guideGrid"></div>
+  <div class="two" style="margin-top:20px">
+    <div class="panel">
+      <h3>Grower's quiz</h3>
+      <p class="helper" id="quizMeta"></p>
+      <div id="quizBox"></div>
+    </div>
+    <div class="panel">
+      <h3>One safety rule that never bends</h3>
+      <p class="helper" style="font-size:15px">Only ever eat mushrooms grown from bought, labelled spawn of a known edible species. Never eat a wild mushroom because an app, a photo or a neighbour said it looked right — some deadly species look almost identical to edible ones. If a bag grows something you did not plant, bin the whole bag outdoors and wash your hands.</p>
+      <p class="helper" style="margin-top:10px">Planning figures here (temperatures, timings, yields) are typical home-growing ranges for India. Your spawn supplier's instructions for their strain always win.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>MushroomKit</b>
+  <p>Free, single-file, no signup. Your batches, checklist and quiz best live only in this browser's local storage. Yield estimates use biological efficiency (fresh kilos per kilo of dry substrate) and a 50 / 30 / 20 flush split — real harvests vary with spawn quality, hygiene and weather.</p>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SPECIES=[
+ {id:"grey",name:"Grey Oyster",sub:"paddy straw",tMin:18,tMax:28,hMin:80,hMax:90,colon:14,pin:18,harvest:22,cycle:45,be:0.80,note:"The forgiving first grow. Loves chopped paddy straw, fruits in generous clusters, and tolerates a Bengaluru balcony most of the year."},
+ {id:"pink",name:"Pink Oyster",sub:"paddy straw",tMin:22,tMax:30,hMin:80,hMax:90,colon:10,pin:14,harvest:17,cycle:35,be:0.70,note:"The fastest and prettiest. Warm-weather oyster that blushes salmon-pink; harvest young, because it fades and toughens quickly."},
+ {id:"milky",name:"Milky",sub:"paddy straw + casing",tMin:25,tMax:35,hMin:80,hMax:90,colon:18,pin:24,harvest:30,cycle:55,be:0.60,note:"India's summer champion. Needs a casing layer of soil or coir on top before it will pin, then rewards you with thick, meaty stems."},
+ {id:"shiitake",name:"Shiitake",sub:"sawdust block",tMin:16,tMax:24,hMin:75,hMax:85,colon:45,pin:55,harvest:62,cycle:90,be:0.50,note:"The slow, premium one. Grows on a supplemented sawdust block, rests between flushes, and wants cooler nights than the oysters."}
+];
+var STAGES=[
+ {t:"Pasteurise",d:"Soak chopped straw in hot water, drain till a squeezed handful gives a few drops."},
+ {t:"Spawn run",d:"Mix spawn through the straw, pack bags, keep shaded. White threads spread — that is mycelium."},
+ {t:"Pinning",d:"Tiny knots appear at the holes. Raise humidity, give gentle fresh air and soft light."},
+ {t:"Fruiting",d:"Pins swell into clusters in days. Mist the air, not the caps. Twist whole clusters off to harvest."},
+ {t:"Next flushes",d:"Rest the bag a week, mist again. Two or three flushes, each smaller, then compost the spent straw."}
+];
+var CHECKS=[
+ "Chop straw to 3–5 cm pieces and remove any mouldy or oily bits",
+ "Pasteurise: soak in water at about 70°C for 1–2 hours, then drain well",
+ "Cool the straw fully — warm straw kills spawn",
+ "Wash hands and wipe the table; mix spawn evenly through the straw",
+ "Pack bags firmly, tie, and poke 8–12 small holes around each bag",
+ "Label every bag with species and date; keep in shade, off the floor",
+ "Once white all over, move to fresh air and mist 2–3 times a day",
+ "Harvest clusters by twisting, before caps flatten and drop spores"
+];
+var TROUBLE=[
+ ["Green patches in the bag","That is usually Trichoderma mould. Do not open it indoors — seal the bag, bin it outside, and wash hands and tools. Next time: pasteurise hotter, drain better, and use fresher spawn."],
+ ["Bag is white but nothing pins","It wants a trigger: more fresh air, soft daylight, higher humidity, and for milky mushrooms a casing layer. Give it a week of misting before worrying."],
+ ["Long stems, tiny caps","The mushrooms are reaching for fresh air — carbon dioxide is pooling. Open the space up, fan gently twice a day, and spread bags apart."],
+ ["Caps cracking or edges curling dry","Humidity is too low or a fan is blowing straight at them. Mist the walls and floor around the bags, and shelter them from direct draughts."],
+ ["Tiny flies around the bags","Fungus gnats love wet straw. Remove spent bags promptly, let surfaces dry between mistings, and hang a sticky trap nearby."],
+ ["Sour or rotten smell","Bacteria have moved in, usually from straw that stayed too wet. That bag is done — compost it far from the grow corner and drain longer next batch."]
+];
+var GUIDES=[
+ ["Where spawn comes from","Spawn is grain or straw already colonised by the mushroom's mycelium, sold by mushroom labs and agricultural universities. Buy fresh, keep it refrigerated, and use it within its date — old spawn is the top cause of failed first grows."],
+ ["The squeeze test","Moisture decides everything. Squeeze a handful of drained straw hard: a few drops is perfect, a stream is too wet (bacteria), and no drops at all is too dry (slow, weak growth). Aim for about 65% moisture."],
+ ["Why bags have holes","Oyster mushrooms fruit from the holes where fresh air touches the mycelium. Holes also let excess carbon dioxide escape. Too many holes dry the bag out; 8–12 pencil-sized holes suits a home bag."],
+ ["Flushes, explained","A bag does not fruit once — it fruits in waves called flushes, resting about a week between them. Expect roughly half your total harvest in the first flush, then smaller ones. Three flushes is a good home run."],
+ ["What to do with spent straw","After the last flush the straw is half-composted and full of nutrients. Crumble it into garden beds or your compost bin — plants love it. Never re-spawn old substrate; contamination wins that race."],
+ ["Selling a small surplus","Fresh oysters keep 3–5 days refrigerated in a paper bag. If neighbours start asking, price by the kilo against your local market rate and keep your batch journal — it is your cost sheet."]
+];
+var QUIZ=[
+ {q:"A squeezed handful of drained straw should give…",o:["A steady stream of water","A few drops","Nothing at all — bone dry"],a:1,why:"A few drops means about 65% moisture: wet enough to grow, dry enough to keep bacteria out."},
+ {q:"White threads spreading through the bag are…",o:["Mould — bin it","Mycelium — the mushroom itself, growing","Roots"],a:1,why:"Mycelium is the living body of the fungus. The mushrooms you eat are just its fruit."},
+ {q:"Long stems with tiny caps usually mean…",o:["Too much light","Not enough fresh air","Too much spawn"],a:1,why:"They stretch searching for oxygen. More fresh air, less pooling carbon dioxide."},
+ {q:"Green patches inside a bag mean…",o:["It is nearly ready","Contamination — seal and bin it outdoors","Add more water"],a:1,why:"Green is typically Trichoderma mould. Opening it indoors spreads spores everywhere."},
+ {q:"The first flush usually gives about…",o:["10% of the total harvest","Half of the total harvest","All of it"],a:1,why:"Roughly 50 / 30 / 20 across three flushes is a fair home planning split."},
+ {q:"Which mushroom needs a casing layer before pinning?",o:["Grey oyster","Pink oyster","Milky"],a:2,why:"Milky mushrooms pin through a soil or coir casing. Oysters fruit straight from bag holes."}
+];
+function todayStr(offset){var d=new Date();d.setDate(d.getDate()+(offset||0));return d.toISOString().slice(0,10)}
+function fmtDate(iso){var d=new Date(iso+"T00:00:00");return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function addDays(iso,n){var d=new Date(iso+"T00:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function ageDays(iso){var a=new Date(todayStr()+"T00:00:00"),b=new Date(iso+"T00:00:00");return Math.round((a-b)/86400000)}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function kg(n){return (Math.round(n*10)/10).toFixed(1)+" kg"}
+var KEY="mushroomkit_v1",state=null;
+function seed(){return {species:"grey",dry:5,spawnRate:10,bag:3,pSpawn:120,pStraw:20,pBag:15,pMarket:200,
+ date:todayStr(),temp:24,hum:85,checks:{},quizBest:0,seen:false,samples:true,
+ batches:[
+  {id:"s1",species:"grey",date:todayStr(-19),bags:5,harvest:0,sample:true},
+  {id:"s2",species:"milky",date:todayStr(-42),bags:4,harvest:1450,sample:true}
+ ]}}
+try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function sp(id){for(var i=0;i<SPECIES.length;i++)if(SPECIES[i].id===id)return SPECIES[i];return SPECIES[0]}
+function stageOf(s,age){
+ if(age<0)return "Not started";
+ if(age<s.colon)return "Spawn run";
+ if(age<s.pin)return "Resting";
+ if(age<s.harvest)return "Pinning";
+ if(age<s.cycle)return "Fruiting & flushes";
+ return "Spent — compost it";
+}
+function calc(){
+ var s=sp(state.species),dry=+state.dry,rate=+state.spawnRate/100,bag=+state.bag;
+ var wet=dry/0.35,water=wet-dry,spawn=dry*rate,packed=wet+spawn;
+ var bags=Math.max(1,Math.ceil(packed/bag));
+ var yieldKg=dry*s.be;
+ var cost=spawn*state.pSpawn+dry*state.pStraw+bags*state.pBag;
+ var costKg=yieldKg>0?cost/yieldKg:0,value=yieldKg*state.pMarket;
+ return {s:s,dry:dry,wet:wet,water:water,spawn:spawn,bags:bags,yieldKg:yieldKg,cost:cost,costKg:costKg,value:value,net:value-cost};
+}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function renderSpecies(){
+ var box=$("speciesChips");box.innerHTML="";
+ SPECIES.forEach(function(s){
+  var b=document.createElement("button");b.className="chip"+(s.id===state.species?" on":"");
+  b.textContent=s.name;b.setAttribute("aria-pressed",s.id===state.species?"true":"false");
+  b.onclick=function(){state.species=s.id;save();renderAll()};
+  box.appendChild(b);
+ });
+ var sel=$("bSpecies");sel.innerHTML="";
+ SPECIES.forEach(function(s){var o=document.createElement("option");o.value=s.id;o.textContent=s.name;sel.appendChild(o)});
+ sel.value=state.species;
+ $("speciesNote").textContent=sp(state.species).note;
+}
+function renderRibbon(){
+ var s=sp(state.species),when=["Day 0","Days 1–"+s.colon,"Day "+s.pin,"Day "+s.harvest,"To day "+s.cycle];
+ var box=$("ribbon");box.innerHTML="";
+ STAGES.forEach(function(st,i){
+  var d=document.createElement("div");d.className="stage";
+  d.innerHTML='<div class="dot">'+(i+1)+'</div><span class="when">'+when[i]+'</span><b>'+st.t+'</b><span>'+st.d+'</span>';
+  box.appendChild(d);
+ });
+}
+function renderPlan(){
+ var c=calc(),s=c.s;
+ $("oDry").textContent=kg(c.dry);$("oSpawn").textContent=state.spawnRate+"%";
+ $("oBag").textContent=kg(+state.bag)+" wet";
+ $("stYield").textContent=kg(c.yieldKg);$("stBags").textContent=c.bags+(c.bags===1?" bag":" bags");
+ $("stCostKg").textContent=inr(c.costKg);$("stHarvest").textContent="Day "+s.harvest;
+ $("recipeTitle").textContent=s.name+" — batch recipe";
+ var rows=[
+  ["Dry "+s.sub,kg(c.dry)],
+  ["Water held in substrate (≈65% moisture)",(Math.round(c.water*10)/10).toFixed(1)+" litres"],
+  ["Wet substrate after draining",kg(c.wet)],
+  ["Spawn at "+state.spawnRate+"% of dry weight",kg(c.spawn)],
+  ["Bags to pack ("+kg(+state.bag)+" wet each)",c.bags+" bags"],
+  ["Expected fresh harvest (BE "+Math.round(s.be*100)+"%)",kg(c.yieldKg)],
+  ["Spawn cost",inr(c.spawn*state.pSpawn)],
+  ["Substrate cost",inr(c.dry*state.pStraw)],
+  ["Bags cost",inr(c.bags*state.pBag)]
+ ];
+ $("recipeRows").innerHTML=rows.map(function(r){return '<div class="trow"><span>'+r[0]+'</span><b>'+r[1]+"</b></div>"}).join("")
+  +'<div class="trow total"><span>Total batch cost</span><b>'+inr(c.cost)+"</b></div>"
+  +'<div class="trow"><span>Cost per kilo grown</span><b>'+inr(c.costKg)+"/kg</b></div>"
+  +'<div class="trow"><span>Same mushrooms at market '+inr(state.pMarket)+"/kg</span><b>"+inr(c.value)+"</b></div>";
+ var cols=["#b5502a","#d98a2b","#8a6238"],parts=[0.5,0.3,0.2],names=["Flush 1 · 50%","Flush 2 · 30%","Flush 3 · 20%"];
+ $("flushRow").innerHTML=parts.map(function(p,i){
+  return '<div style="background:'+cols[i]+'"><b>'+kg(c.yieldKg*p)+"</b><span>"+names[i]+"</span></div>"}).join("");
+ $("planVerdict").textContent=c.net>=0
+  ? "In plain words: about "+inr(c.cost)+" of inputs for roughly "+kg(c.yieldKg)+" of mushrooms — around "+inr(c.net)+" better than buying the same weight at market price, if the batch fruits as planned."
+  : "In plain words: at these prices the batch costs about "+inr(-c.net)+" more than buying the same weight. Cheaper straw, fresher spawn or a better yield flips that quickly.";
+ var base=state.date||todayStr();
+ var tl=[
+  ["Inoculate",0,"Mix spawn, pack "+c.bags+" bags, label them."],
+  ["Fully white (colonised)",s.colon,"Move bags to fresh air and soft light."],
+  ["First pins",s.pin,"Mist 2–3 times a day; keep humidity up."],
+  ["First harvest",s.harvest,"Twist whole clusters off before caps flatten."],
+  ["Cycle ends",s.cycle,"After the last flush, compost the spent substrate."]
+ ];
+ $("timeline").innerHTML=tl.map(function(r){
+  return '<div class="tl-row"><span class="pin"></span><div><b>'+r[0]+" · day "+r[1]+"</b><span>"+r[2]+'</span></div><span class="date">'+fmtDate(addDays(base,r[1]))+"</span></div>"}).join("");
+}
+function renderBatches(){
+ var box=$("batchList");box.innerHTML="";
+ var totalHarvest=0;
+ if(!state.batches.length)box.innerHTML='<p class="helper">No batches yet. Plan a grow above and tap “Start this batch”, or log one here.</p>';
+ state.batches.forEach(function(b){
+  var s=sp(b.species),age=ageDays(b.date),stage=stageOf(s,age);
+  var pct=Math.max(0,Math.min(100,Math.round(age/s.cycle*100)));
+  totalHarvest+=+b.harvest||0;
+  var d=document.createElement("div");d.className="entry";
+  d.innerHTML="<h4>"+s.name+(b.sample?' <span class="pill">Sample</span>':"")+"</h4>"
+   +'<p class="meta">Inoculated '+fmtDate(b.date)+" · "+b.bags+" bags · day "+Math.max(age,0)+" of about "+s.cycle+"</p>"
+   +'<span class="pill">'+stage+"</span>"
+   +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
+   +'<p class="helper">Harvested so far: <b>'+((+b.harvest||0)>=1000?kg(b.harvest/1000):Math.round(b.harvest||0)+" g")+"</b>"
+   +(age<s.harvest&&age>=0?" · first harvest around "+fmtDate(addDays(b.date,s.harvest)):"")+"</p>"
+   +'<div class="row"><input type="number" min="1" placeholder="grams" aria-label="Harvest grams to add">'
+   +'<button class="btn small">Add harvest</button><button class="linkbtn">Delete</button></div>';
+  var input=d.querySelector("input");
+  d.querySelector(".btn").onclick=function(){
+   var g=parseFloat(input.value);
+   if(!g||g<=0){toast("Type the harvest weight in grams first.");return}
+   b.harvest=(+b.harvest||0)+g;save();renderBatches();toast("Harvest logged. Nice picking.");
+  };
+  d.querySelector(".linkbtn").onclick=function(){
+   state.batches=state.batches.filter(function(x){return x.id!==b.id});save();renderBatches();toast("Batch removed.");
+  };
+  box.appendChild(d);
+ });
+ $("journalSummary").textContent=state.batches.length
+  ? state.batches.length+(state.batches.length===1?" batch":" batches")+" in the journal · "+(totalHarvest>=1000?kg(totalHarvest/1000):Math.round(totalHarvest)+" g")+" harvested in total."
+  : "Your journal is empty.";
+}
+function renderCond(){
+ var s=sp(state.species),t=+state.temp,h=+state.hum;
+ $("oTemp").textContent=t+"°C";$("oHum").textContent=h+"%";
+ var tOk=t>=s.tMin&&t<=s.tMax,hOk=h>=s.hMin&&h<=s.hMax;
+ var v,n;
+ if(tOk&&hOk){v="This corner suits "+s.name+".";n="Temperature and humidity are both inside the happy range ("+s.tMin+"–"+s.tMax+"°C, "+s.hMin+"–"+s.hMax+"% humidity). Keep air moving gently and mist the surroundings, not the caps."}
+ else if(!tOk&&t<s.tMin){v="Too cold for "+s.name+".";n="Below "+s.tMin+"°C growth crawls and pins may stall. Move bags to a warmer room, or pick a cooler-loving mushroom like shiitake."}
+ else if(!tOk&&t>s.tMax){v="Too warm for "+s.name+".";n="Above "+s.tMax+"°C contamination races ahead of the mycelium. Find shade and airflow, or switch to milky mushrooms, which love the heat."}
+ else if(h<s.hMin){v="Too dry for fruiting.";n="Under "+s.hMin+"% humidity pins dry out and caps crack. Mist walls and floor 2–3 times a day, or tent the bags loosely with a clear sheet, leaving gaps for air."}
+ else{v="Very wet — watch for bacteria.";n="Above "+s.hMax+"% humidity with still air invites blotch and gnats. Ease off misting and fan gently twice a day."}
+ $("condVerdict").textContent=v;$("condNote").textContent=n;
+}
+function renderChecks(){
+ var box=$("checkList");box.innerHTML="";var done=0;
+ CHECKS.forEach(function(text,i){
+  var lab=document.createElement("label");lab.className="check"+(state.checks[i]?" done":"");
+  if(state.checks[i])done++;
+  lab.innerHTML='<input type="checkbox" '+(state.checks[i]?"checked":"")+" aria-label=\"Step "+(i+1)+'\"><span>'+text+"</span>";
+  lab.querySelector("input").onchange=function(e){state.checks[i]=e.target.checked;save();renderChecks()};
+  box.appendChild(lab);
+ });
+ $("checkBar").style.width=Math.round(done/CHECKS.length*100)+"%";
+ $("checkNote").textContent=done+" of "+CHECKS.length+" steps done"+(done===CHECKS.length?" — bags packed like a pro.":"");
+}
+function renderStatic(){
+ $("troubleList").innerHTML=TROUBLE.map(function(r){return "<details><summary>"+r[0]+"</summary><p>"+r[1]+"</p></details>"}).join("");
+ $("guideGrid").innerHTML=GUIDES.map(function(r){return '<div class="guide"><h4>'+r[0]+"</h4><p>"+r[1]+"</p></div>"}).join("");
+}
+var quizIdx=0,quizScore=0,quizAnswered=false;
+function renderQuiz(){
+ $("quizMeta").textContent="Question "+Math.min(quizIdx+1,QUIZ.length)+" of "+QUIZ.length+" · score "+quizScore+(state.quizBest?" · best "+state.quizBest+"/"+QUIZ.length:"");
+ var box=$("quizBox");
+ if(quizIdx>=QUIZ.length){
+  box.innerHTML="<p class='helper' style='font-size:15px'>You scored <b>"+quizScore+" of "+QUIZ.length+"</b>. "
+   +(quizScore===QUIZ.length?"A grower's eye already.":quizScore>=4?"Solid — your first batch is in good hands.":"Good start — the guides above fill the gaps.")
+   +'</p><button class="btn small" id="quizAgain" style="margin-top:12px">Play again</button>';
+  $("quizAgain").onclick=function(){quizIdx=0;quizScore=0;quizAnswered=false;renderQuiz()};
+  return;
+ }
+ var q=QUIZ[quizIdx];quizAnswered=false;
+ box.innerHTML="<p style='font-weight:700;margin:8px 0 4px'>"+q.q+"</p>"
+  +q.o.map(function(o,i){return '<button class="quiz-opt" data-i="'+i+'">'+o+"</button>"}).join("")
+  +'<p class="helper" id="quizWhy"></p>';
+ box.querySelectorAll(".quiz-opt").forEach(function(btn){
+  btn.onclick=function(){
+   if(quizAnswered)return;quizAnswered=true;
+   var i=+btn.getAttribute("data-i");
+   box.querySelectorAll(".quiz-opt").forEach(function(b,j){
+    if(j===q.a)b.classList.add("right");else if(j===i)b.classList.add("wrong");
+   });
+   if(i===q.a)quizScore++;
+   $("quizWhy").textContent=q.why;
+   var next=document.createElement("button");next.className="btn small";next.style.marginTop="12px";
+   next.textContent=quizIdx===QUIZ.length-1?"See my score":"Next question";
+   next.onclick=function(){
+    quizIdx++;
+    if(quizIdx>=QUIZ.length&&quizScore>state.quizBest){state.quizBest=quizScore;save()}
+    renderQuiz();
+   };
+   box.appendChild(next);
+   $("quizMeta").textContent="Question "+(quizIdx+1)+" of "+QUIZ.length+" · score "+quizScore+(state.quizBest?" · best "+state.quizBest+"/"+QUIZ.length:"");
+  };
+ });
+}
+function syncInputs(){
+ $("inDry").value=state.dry;$("inSpawn").value=state.spawnRate;$("inBag").value=state.bag;
+ $("pSpawn").value=state.pSpawn;$("pStraw").value=state.pStraw;$("pBag").value=state.pBag;$("pMarket").value=state.pMarket;
+ $("inDate").value=state.date;$("bDate").value=todayStr();
+ $("inTemp").value=state.temp;$("inHum").value=state.hum;
+}
+function renderAll(){renderSpecies();renderRibbon();renderPlan();renderBatches();renderCond()}
+function bind(id,key,after){
+ $(id).addEventListener("input",function(e){state[key]=e.target.value;save();(after||renderPlan)()});
+}
+bind("inDry","dry");bind("inSpawn","spawnRate");bind("inBag","bag");
+bind("pSpawn","pSpawn");bind("pStraw","pStraw");bind("pBag","pBag");bind("pMarket","pMarket");
+bind("inTemp","temp",renderCond);bind("inHum","hum",renderCond);
+$("inDate").addEventListener("input",function(e){state.date=e.target.value||todayStr();save();renderPlan()});
+$("btnCopy").onclick=function(){
+ var c=calc(),s=c.s;
+ var text="MushroomKit plan — "+s.name+"\nDry "+s.sub+": "+kg(c.dry)+"\nWater in substrate: "+(Math.round(c.water*10)/10).toFixed(1)+" litres\nSpawn ("+state.spawnRate+"%): "+kg(c.spawn)+"\nBags: "+c.bags+" x "+kg(+state.bag)+" wet\nExpected harvest: "+kg(c.yieldKg)+" over about "+s.cycle+" days\nBatch cost: "+inr(c.cost)+" ("+inr(c.costKg)+"/kg)\nFirst harvest around: "+fmtDate(addDays(state.date||todayStr(),s.harvest));
+ function done(){toast("Plan copied — paste it anywhere.")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){toast(text)})}
+ else toast("Copy is not available in this browser.");
+};
+$("btnAddBatch").onclick=function(){
+ var c=calc();
+ state.batches.unshift({id:"b"+Date.now(),species:state.species,date:state.date||todayStr(),bags:c.bags,harvest:0});
+ save();renderBatches();toast(c.s.name+" batch started — find it in the journal.");
+ var j=$("journal");if(j.scrollIntoView)j.scrollIntoView({behavior:"smooth"});
+};
+$("btnLog").onclick=function(){
+ var bags=parseInt($("bBags").value,10);
+ if(!bags||bags<1){toast("How many bags? One or more.");return}
+ state.batches.unshift({id:"b"+Date.now(),species:$("bSpecies").value,date:$("bDate").value||todayStr(),bags:bags,harvest:0});
+ save();renderBatches();toast("Batch logged in the journal.");
+};
+$("btnSamples").onclick=function(){
+ state.batches=state.batches.filter(function(b){return !b.sample});state.samples=false;save();renderBatches();toast("Samples removed. The journal is all yours.");
+};
+var eraseArmed=false;
+$("btnErase").onclick=function(){
+ if(!eraseArmed){eraseArmed=true;this.textContent="Tap again to erase everything";var b=this;setTimeout(function(){eraseArmed=false;b.textContent="Erase everything"},3500);return}
+ var seen=state.seen;state=seed();state.seen=seen;state.batches=[];state.samples=false;
+ save();syncInputs();renderAll();renderChecks();quizIdx=0;quizScore=0;renderQuiz();
+ this.textContent="Erase everything";eraseArmed=false;toast("All cleared. Fresh straw, fresh start.");
+};
+/* intro + coach */
+(function(){
+ var title=$("introTitle"),text=title.textContent;title.innerHTML="";
+ text.split("").forEach(function(ch,i){
+  var s=document.createElement("span");s.textContent=ch;s.style.animationDelay=(i*0.05)+"s";title.appendChild(s);
+ });
+ var intro=$("intro"),quick=state.seen;
+ function close(){intro.classList.add("gone");if(!state.seen){state.seen=true;save();setTimeout(coach,500)}}
+ intro.addEventListener("click",close);
+ intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")close()});
+ setTimeout(close,quick?900:3600);
+ var steps=[
+  ["Welcome to MushroomKit","Pick a mushroom and your straw quantity — the recipe card works out spawn, water, bags and cost."],
+  ["Watch the dates","The timeline tells you when bags should turn white, pin and give their first harvest."],
+  ["Keep the journal honest","Log each batch and every harvest weight. That is how you learn what your corner grows best."]
+ ];
+ function coach(){
+  var i=0,box=document.createElement("div");box.className="coach";document.body.appendChild(box);
+  function show(){
+   box.innerHTML="<b>"+steps[i][0]+"</b><p>"+steps[i][1]+'</p><div class="row"><button class="btn small">'
+    +(i===steps.length-1?"Start growing":"Next")+'</button><button class="linkbtn" style="color:#e8cfa5">Skip tour</button>'
+    +'<span class="dots">'+(i+1)+" / "+steps.length+"</span></div>";
+   box.querySelector(".btn").onclick=function(){i++;if(i>=steps.length)box.remove();else show()};
+   box.querySelector(".linkbtn").onclick=function(){box.remove()};
+  }
+  show();
+ }
+})();
+syncInputs();renderAll();renderChecks();renderStatic();renderQuiz();
+</script>
+</body>
+</html>
