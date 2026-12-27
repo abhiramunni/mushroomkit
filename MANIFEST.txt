@@ -1,0 +1,23 @@
+MushroomKit — file manifest
+index.html            the whole app (single file, localStorage only)
+mushroomkit-hero.webp     AI-generated hero photo (oyster mushrooms on a balcony)
+mushroomkit-flatlay.webp  AI-generated flat-lay photo (harvest basket and scale)
+favicon.svg           mushroom-cap icon
+404.html              friendly not-found page
+robots.txt            allow all crawlers
+sitemap.xml           single-URL sitemap
+README.md             what it does, hand-checked examples, maths
+GUIDES.md             growing notes in plain words
+SPECIES.md            the four mushrooms compared
+FAQ.md                common first-grow questions
+CONTRIBUTING.md       how to suggest a fix
+CHANGELOG.md          release notes
+LICENSE               MIT
+STRAW.md              preparing paddy straw
+SPAWN.md              buying and storing spawn
+CASING.md             casing for milky mushrooms
+HARVEST.md            when and how to pick
+STORAGE.md            keeping the harvest fresh
+COSTS.md              worked cost examples
+SAFETY.md             the rules that never bend
+GLOSSARY.md           grower's words in plain language
